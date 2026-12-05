@@ -1,0 +1,36 @@
+<a class="skip-link" href="#main" (click)="$event.preventDefault(); mainContent.focus()"
+  >Pular para o conteúdo</a
+>
+<header class="site-header">
+  <a class="brand" routerLink="/receitas" aria-label="Caderno de Receitas"
+    ><span class="brand-icon" aria-hidden="true">🍲</span> Caderno de Receitas</a
+  >
+  <span class="header-label">IDEIAS SIMPLES, SABORES DE CASA</span>
+  <nav class="site-nav" aria-label="Navegação principal">
+    <a routerLink="/receitas">Receitas</a>
+    @if (auth.session()) {
+      @if (hasRole('CHEF') || hasRole('ADMIN')) {
+        <a routerLink="/chef/receitas">Minhas receitas</a>
+        <a routerLink="/relatorios/uso">Relatórios</a>
+      }
+      @if (hasRole('COZINHEIRO')) {
+        <a routerLink="/preparos">Meus preparos</a>
+        <a routerLink="/favoritos">Favoritos</a>
+      }
+      @if (hasRole('ADMIN')) {
+        <a routerLink="/admin/chefs">CHEFs</a>
+        <a routerLink="/admin/receitas">Moderação</a>
+      }
+      <a routerLink="/conta">Conta</a>
+      <button class="button-quiet" (click)="logout()">Sair <span aria-hidden="true">↗</span></button>
+    } @else {
+      <a routerLink="/entrar">Entrar</a>
+      <a class="button-quiet" routerLink="/cadastro">Criar conta <span aria-hidden="true">↗</span></a>
+    }
+  </nav>
+</header>
+<main id="main" #mainContent tabindex="-1"><router-outlet /></main>
+<footer class="site-footer">
+  <span>Caderno de Receitas <span class="footer-detail">Receitas para compartilhar.</span></span
+  ><span>Feito com carinho <span aria-hidden="true">♡</span></span>
+</footer>

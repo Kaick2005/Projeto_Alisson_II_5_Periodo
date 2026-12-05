@@ -1,0 +1,9 @@
+{
+  "name": "Caderno de Receitas",
+  "short_name": "Receitas",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf7f1",
+  "theme_color": "#7b3f24",
+  "lang": "pt-BR"
+}
